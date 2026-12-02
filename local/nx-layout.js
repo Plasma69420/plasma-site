@@ -16,6 +16,12 @@
     chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
     search: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 2),
     cart: svg('<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 8H6"/>', 2),
+    star: svg('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', 1.8),
+    gift: svg('<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>', 1.8),
+    support: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/>', 1.9),
+    radio: svg('<circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.7 5.7a9 9 0 0 0 0 12.6M18.3 5.7a9 9 0 0 1 0 12.6"/>', 1.9),
+    send: svg('<path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/>', 2),
+    mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 2),
     key: svg('<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M16 7l3 3M14 9l2 2"/>', 2),
     burger: svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 2),
     up: svg('<path d="m6 15 6-6 6 6"/>', 2.6),
@@ -33,9 +39,22 @@
   const seg = location.pathname.replace(/^\/|\/$|\.html$/g, "") || "index";
   const on = k => (k === seg || (k === "products" && productBy(seg))) ? ' class="on"' : "";
   // products taken off the storefront (still in the shared product list on the live site until removed there)
-  const HIDDEN = window.NX_HIDDEN = ["arc-raiders", "roblox-external"];
+  const HIDDEN = window.NX_HIDDEN = ["roblox-external"];
   const GONE = window.NX_GONE = CONFIG.products.filter(p => HIDDEN.includes(p.slug));   // shown under "Discontinued" on /status
   CONFIG.products = CONFIG.products.filter(p => !HIDDEN.includes(p.slug));
+  // taken off the store completely (not listed as discontinued either); their pages send visitors to the store
+  const REMOVED = window.NX_REMOVED = ["chest-cheat", "fortnite-accounts", "retrac-private", "r6-external", "fortnite-slotted"];
+  CONFIG.products = CONFIG.products.filter(p => !REMOVED.includes(p.slug));
+  if (REMOVED.includes(seg)) { location.replace("/products"); }
+  // product art: the Strive banners (local/banners). Products with no banner yet keep their box art.
+  // product art: Strive's 16:9 cards (local/cards16) where they exist, otherwise the wide banner (local/banners)
+  const STRIVE_CARDS = { "fortnite-private": "fortnite-private", "fortnite-ai": "fortnite-ai", "perm-spoofer": "perm-spoofer", "temp-spoofer": "temp-spoofer", "rust-private": "rust", "rob-run": "rob-run", "wardogs": "wardogs", "apex-legends": "apex-legends", "valorant": "valorant" };
+  const STRIVE_BANNERS = { "arc-raiders": "arc-raiders" };
+  CONFIG.products.forEach(p => {
+    const c = STRIVE_CARDS[p.slug], b = STRIVE_BANNERS[p.slug], art = c ? "/local/cards-hq/strive-" + c + ".jpg" : b ? "/local/banners/strive-" + b + ".jpg" : null;
+    if (!art) return;
+    p.boxImg = p.img; p.img = art; if (Array.isArray(p.gallery) && p.gallery.length) p.gallery[0] = art;
+  });
   const live = CONFIG.products.filter(p => !p.soon && !p.dev);
   const gameOf = p => p.account ? "Fortnite Accounts" : p.game === "Spoofer" ? "HWID Spoofer" : p.game;
   const u = Auth.get();
@@ -46,14 +65,15 @@
         <div class="nx-menu" role="menu"><a href="/account">Client area</a><a href="/orders">My orders</a><a href="/keys">My keys</a><a href="/downloads">Downloads</a><a href="/guides">Guides</a><button type="button" id="nxOut">Log out</button></div></div>`
     : `<a class="nx-link signin" href="/login"><span>Existing user?</span> Sign in</a>`;
 
+  document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">');
   document.body.insertAdjacentHTML("afterbegin", `
 <header class="nx-top"><div class="nx-w">
   <a class="nx-brand" href="/" aria-label="Strive Cheats"><img src="/img/logo.png" alt=""><b>Strive <em>Cheats</em></b></a>
+  <div class="nx-tl"><a href="/reviews">${I.star}<span>REVIEWS</span></a><a class="gold" href="/rewards">${I.gift}<span>FREE REWARDS</span></a></div>
   <div class="nx-acts">
-    <a class="nx-online" id="navOnline" href="${CONFIG.discord}" target="_blank" rel="noopener" hidden><i></i><b id="navOnlineN">0</b> online</a>
+    <a class="nx-online" id="navOnline" href="${CONFIG.discord}" target="_blank" rel="noopener" hidden>${I.radio}<b id="navOnlineN">0</b> <span>ONLINE</span></a>
     ${userHtml}
-    <a class="nx-icon" href="/cart" aria-label="Cart">${I.cart}<b class="cart-count" hidden>0</b></a>
-    <a class="nx-btn p" href="/keys">${I.key}<span>MY KEYS</span></a>
+    ${u ? `<a class="nx-btn su" href="/keys">${I.key}<span>My Keys</span></a>` : `<a class="nx-btn su" href="/login">Sign Up</a>`}
   </div>
 </div></header>
 <nav class="nx-nav" id="nxNav"><div class="nx-w">
@@ -61,34 +81,46 @@
   <div class="nx-links">
     <a href="/products"${on("products")}>${I.store}Store</a>
     <a href="/status"${on("status")}>${I.status}Status</a>
-    <a href="/reviews"${on("reviews")}>${I.reviews}Reviews</a>
+    <a href="${CONFIG.discord}" target="_blank" rel="noopener">${I.discord}Discord</a>
+    <a href="#support" data-support>${I.support}Support</a>
     <div class="nx-dd"><button type="button" aria-haspopup="true" aria-expanded="false">${I.info}Products Info${I.chev}</button>
       <div class="nx-menu">${live.map(p => `<a href="/${p.slug}">${esc(p.name)}<small>${esc(gameOf(p))}</small></a>`).join("")}</div></div>
     <div class="nx-dd"><button type="button" aria-haspopup="true" aria-expanded="false">More${I.chev}</button>
-      <div class="nx-menu"><a href="/blog">Blog</a><a href="/mini-games">Try it free</a><a href="/rewards">Rewards</a><a href="/affiliates">Affiliates</a><a href="/about">About us</a><a href="#support" data-support>Support</a><a href="${CONFIG.discord}" target="_blank" rel="noopener">Join Discord</a></div></div>
+      <div class="nx-menu"><a href="/blog">Blog</a><a href="/mini-games">Try it free</a><a href="/rewards">Rewards</a><a href="/affiliates">Affiliates</a><a href="/about">About us</a></div></div>
   </div>
-  <form class="nx-search" id="nxSearch" role="search" autocomplete="off">${I.search}<input type="search" placeholder="Search..." aria-label="Search products"><div class="nx-menu" role="listbox"></div></form>
+  <div class="nx-nr">
+    <form class="nx-search" id="nxSearch" role="search" autocomplete="off">${I.search}<input type="search" placeholder="Search..." aria-label="Search products"><div class="nx-menu" role="listbox"></div></form>
+    <a class="nx-icon nx-cart" href="/cart" aria-label="Cart">${I.cart}<b class="cart-count" hidden>0</b></a>
+  </div>
 </div></nav>`);
 
-  document.body.insertAdjacentHTML("beforeend", `
+  // announcement bar above the header (edit the words here)
+  { const ANNC = { badge: "Discord update", text: "Our old Discord server is gone. Join our new official server while we rebuild.", link: "Join our Discord" };
+    document.body.insertAdjacentHTML("afterbegin", `<div class="nx-annc" id="nxAnnc"><span class="b">${esc(ANNC.badge)}</span><span>${esc(ANNC.text)}</span><a href="${CONFIG.discord}" target="_blank" rel="noopener">${esc(ANNC.link)}</a></div>`); }
+
+document.body.insertAdjacentHTML("beforeend", `
 <footer class="nx-foot">
   <div class="nx-w nx-fgrid">
-    <div>
-      <a class="nx-brand" href="/"><img src="/img/logo.png" alt=""><b>Strive <em>Cheats</em></b></a>
-      <p>Strive delivers your key instantly after payment. Check the live status page before you buy and read what other players say in the reviews. Questions before or after your order? Open a ticket and a real person will help.</p>
-      <div class="nx-soc"><a href="${CONFIG.discord}" target="_blank" rel="noopener" aria-label="Discord">${I.discord}</a><a href="${CONFIG.telegram}" target="_blank" rel="noopener" aria-label="Telegram">${I.telegram}</a></div>
+    <div class="fz-about">
+      <a class="fz-logo" href="/" aria-label="Strive Cheats"><img src="/img/logo.png" alt=""><b>STRIVE</b></a>
+      <p>Strive provides game tools and HWID spoofers with instant digital delivery and dedicated 24/7 customer support. Check the live status page before you buy, read what other players say in the reviews, and open a ticket whenever you need help.</p>
+      <p class="comm">Join the Strive community for product news, guides and support.</p>
+      <a class="fz-mini" href="/reviews"><span class="top"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i><b class="g" id="ftAvg">Reviews</b></span><small>Customer Reviews</small></a>
+      <a class="fz-mini" href="${CONFIG.tickets || CONFIG.discord}" target="_blank" rel="noopener"><span class="top">${I.support}<b class="o">24/7 Support</b></span><small>Dedicated Strive Support</small></a>
     </div>
-    <div><h4>Supported Games</h4><ul>${[...new Set(CONFIG.products.filter(p => !p.account && p.game !== "Spoofer").map(p => p.game))].map(g => `<li><a href="/products?category=${g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${esc(g)}</a></li>`).join("")}</ul></div>
-    <div><h4>Important Information</h4><ul><li><a href="#support" data-support>Support</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/status">Status</a></li><li><a href="/account">Client area</a></li><li><a href="/about">About us</a></li></ul></div>
-    <div><h4>Legal</h4><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/refund">Refund Policy</a></li></ul></div>
+    <div class="fz-games"><h4><span>Supported Games</span></h4><ul>${[...new Set(CONFIG.products.filter(p => !p.account && p.game !== "Spoofer").map(p => p.game))].map(g => `<li><a href="/products?category=${g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${esc(g)} Software</a></li>`).join("")}<li><a href="/products?category=hwid-spoofer">HWID Spoofer</a></li></ul></div>
+    <div class="fz-quick"><h4><span>Quick Links</span></h4><ul><li><a href="/about">About Strive</a></li><li><a href="/">Home</a></li><li><a href="/products">Store</a></li><li><a href="/status">Status</a></li><li><a href="/guides">Guides</a></li><li><a href="#support" data-support>Support</a></li><li><a href="/reviews">Customer Reviews</a></li><li><a href="${CONFIG.discord}" target="_blank" rel="noopener">Join our Discord</a></li></ul>
+      <a class="fz-inq" href="${CONFIG.tickets || CONFIG.discord}" target="_blank" rel="noopener"><span><small>FOR OTHER INQUIRIES:</small><b>Open a ticket on Discord</b></span><i>${I.send}</i></a></div>
   </div>
-  <div class="nx-w nx-made"><button type="button" class="nx-madeby" id="nxMade" aria-haspopup="dialog">Made by <b>Punch</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
-  <div class="nx-fbar"><div class="nx-w">
-    <div class="l"><a href="${CONFIG.tickets || CONFIG.discord}" target="_blank" rel="noopener">Contact Us</a><a href="/privacy">Privacy</a></div>
-    <button class="nx-up" type="button" aria-label="Back to top">${I.up}</button>
-    <div class="r"><img src="/img/logo.png" alt="">STRIVE &copy; ${new Date().getFullYear()}</div>
-  </div></div>
+  <div class="fz-bar"><div class="nx-w">
+    <div class="l"><a href="/"><i class="dot"></i>StriveCheats.store</a><a href="/privacy">Privacy</a><a href="${CONFIG.tickets || CONFIG.discord}" target="_blank" rel="noopener">Contact information</a><a href="/terms">Terms</a><a href="/refund">Refund policy</a><a href="#support" data-support>Support</a></div>
+    <div class="r"><a href="${CONFIG.discord}" target="_blank" rel="noopener" aria-label="Discord">${I.discord}</a><a href="/reviews" aria-label="Reviews">${I.star}</a><a href="${CONFIG.tickets || CONFIG.discord}" target="_blank" rel="noopener" aria-label="Contact">${I.mail}</a></div>
+  </div>
+  <p class="copy">&copy; ${new Date().getFullYear()} Strive. All rights reserved. Independent provider of software tools. All trademarks belong to their respective owners.</p>
+  <div class="nx-w nx-made"><button type="button" class="nx-madeby" id="nxMade" aria-haspopup="dialog">Made by <b>Punch</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  <button class="nx-up" type="button" aria-label="Back to top">${I.up}</button>
 </footer>`);
+  Api.get("/api/vouches").then(d => { const e = document.getElementById("ftAvg"); if (e && d && d.total) e.textContent = d.average.toFixed(1) + "/5"; }).catch(() => { });
 
   // "Made by Punch" (footer): click it to read a note from the owner
   { const open = () => {
@@ -165,6 +197,13 @@
   document.addEventListener("click", e => { if (!sf.contains(e.target)) sf.classList.remove("open"); });
 
   if (typeof Cart !== "undefined") Cart.badge();
+  { const sc = document.createElement("script"); sc.src = "/local/nx-cart.js"; document.body.appendChild(sc); }
+
+  // Divine-style store landing (no category chosen) and product page header
+  if (seg === "reviews") { const sc = document.createElement("script"); sc.src = "/local/nx-reviews.js"; document.body.appendChild(sc); }
+  else if (seg === "status") { const sc = document.createElement("script"); sc.src = "/local/nx-status.js"; document.body.appendChild(sc); }
+  else if (seg === "products") { const sc = document.createElement("script"); sc.src = /[?&](category|all)=/.test(location.search) ? "/local/nx-category.js" : "/local/nx-store.js"; document.body.appendChild(sc); }
+  else if (productBy(seg)) { const sc = document.createElement("script"); sc.src = "/local/nx-product.js"; document.body.appendChild(sc); }
 
   // ---- /status: split the page's single "All products" grid into Undetected / Updating / In development /
   // Detected / Discontinued. The page redraws #groups every minute, so this re-runs whenever its content is replaced.

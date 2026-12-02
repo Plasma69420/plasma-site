@@ -26,6 +26,56 @@
       groups: [["Rob Run", ["Made for Rob Run on Steam", "Day, 3 day, week, month and lifetime keys", "Delivered through our Discord", "Same Discord support as every Strive product"]]],
       os: "Windows 10/11",
       plans: [{ n: "1 Day", p: 4.99, v: 426218 }, { n: "3 Day", p: 8.99, v: 426219 }, { n: "1 Week", p: 15.99, v: 426220, pop: true }, { n: "1 Month", p: 32.99, v: 426221 }, { n: "Lifetime", p: 109.99, v: 426222 }]
+    },
+    {
+      slug: "wardogs", name: "Wardogs", type: "External", game: "Wardogs", img: "/local/banners/strive-wardogs.jpg",desc: "Wardogs external with aimbot, ESP and radar.",
+      features: ["Aimbot with smoothing, prediction and visible check", "Player ESP: boxes, skeletons, names, distance and health bars", "Radar and config import / export"],
+      details: "Wardogs is a 1PC external cheat for Windows 10/11 on Intel and AMD, and it works on every supported game platform. Pick a day, week, month or lifetime key. Keys are delivered through our Discord, and our team is there if you need a hand with setup.",
+      groups: [
+        ["Aimbot", ["Aimbot and keybind", "Target: head, chest or pelvis", "Prediction and visible check", "Lock target", "Smoothing and deadzone", "Max distance"]],
+        ["Aimbot settings", ["FOV circle", "Dynamic FOV", "Target line"]],
+        ["Player", ["Show squad and faction", "Show wounded enemies and friendlies", "Names with visible / hidden colours", "Loadout cost", "Box: full or corner", "Skeleton", "Distance", "Health bar"]],
+        ["Radar", ["Radar with team and wounded", "Distance visualizer and scaling", "Background alpha and player size", "Render radius and distance", "Enemy colour"]],
+        ["Other", ["Max render distance", "Max squad render distance", "Max faction render distance"]],
+        ["Settings", ["Accent colour", "ESP font size", "Watermark", "Show FPS"]],
+        ["Configs", ["Import clipboard config", "Export clipboard config", "Exit cheat"]]
+      ],
+      groupSubs: { "Aimbot": "Will Help You To Aim At Your Enemies More Easily.", "Aimbot settings": "Fine-Tune How The Aimbot Looks And Behaves.", "Player": "See Every Enemy Clearly, Even Through Cover.", "Radar": "Track The Whole Lobby On A Customizable Radar.", "Other": "Control Exactly How Far Everything Renders.", "Settings": "Full Control Over How The Menu Runs.", "Configs": "Import, Export And Manage Your Setups." },
+      requirements: ["Operating System: Windows 10/11", "Supported CPU: Intel + AMD", "Supported game platforms: All Platforms Supported.", "Cheat Type: 1PC External Cheat"],
+      os: "Windows 10/11 (Intel + AMD, 1PC external)",
+      plans: [{ n: "1 Day", p: 4.99, v: 427808 }, { n: "3 Day", p: 9.99, v: 427809 }, { n: "1 Week", p: 17.99, v: 427810 }, { n: "1 Month", p: 34.99, v: 427811, pop: true }, { n: "Lifetime", p: 149.99, v: 427812 }]
+    },
+    {
+      slug: "apex-legends", name: "Apex Legends", type: "External", game: "Apex Legends", img: "/local/banners/strive-apex-legends.jpg",desc: "Apex Legends external with aimbot, ESP and radar.",
+      gallery: ["/local/banners/strive-apex-legends.jpg", "/local/shots/apex-1.jpg", "/local/shots/apex-2.jpg", "/local/shots/apex-3.jpg"],
+      features: ["Aimbot with smoothing, triggerbot and recoil control", "Player and world ESP with loot, deathboxes and filters", "Customisable radar and saved profiles"],
+      details: "Apex Legends is a 1PC external cheat for Windows 10/11 on Intel and AMD, and it works on every supported game platform. Pick a 7 day or 30 day key. Keys are delivered through our Discord, and our team is there if you need a hand with setup.",
+      groups: [
+        ["Aimbot", ["Aim key and hold to aim", "Aim on attack", "Check visibility", "Ignore friends", "Lock target", "Aim bone: head", "Smooth aim", "Triggerbot and RCS", "Recoil control and RCS strength", "Game sensitivity adjustment"]],
+        ["Visuals", ["Player ESP, teammates and downed players", "Player glow and spectator list", "Max distance and skeleton width", "Box and 3D box", "Name, health bar and armor bar", "Skeleton / spine", "Weapon and distance", "Snapline, trail and aim point", "Origin dot and sky dot", "Downed player options"]],
+        ["World ESP", ["Loot ESP", "Deathboxes and containers with distance", "Text labels and item glow", "Weapon, ammo and medical filters", "Grenade, sights and attachment filters", "Armor, backpack and misc filters"]],
+        ["Radar", ["Radar enabled and circle mode", "Position, size and zoom", "Opacity, appearance and outline", "Centre cross", "Show players and bots", "Fade edges and minimum alpha"]],
+        ["Misc", ["Player and item text scaling", "Font size near / far", "Configurations", "Save / load profiles"]]
+      ],
+      groupSubs: { "Aimbot": "Will Help You To Aim At Your Enemies More Easily.", "Visuals": "Will Help You See Your Enemies More Easily, Especially Behind Walls.", "World ESP": "Comprehensive World Awareness For All Interactable Elements.", "Radar": "Customizable Radar Perfect For Legit Cheating.", "Misc": "Miscellaneous Features" },
+      requirements: ["Operating System: Windows 10/11", "Supported CPU: Intel + AMD", "Supported game platforms: All Platforms Supported.", "Cheat Type: 1PC External Cheat"],
+      os: "Windows 10/11 (Intel + AMD, 1PC external)",
+      plans: [{ n: "7 Day", p: 20.99, v: 427815 }, { n: "30 Day", p: 49.99, v: 427816, pop: true }]
+    },
+    {
+      slug: "valorant", name: "Valorant", type: "Private", game: "Valorant", img: "/local/cards-hq/strive-valorant.jpg",desc: "Valorant aimbot and ESP.",
+      gallery: ["/local/cards-hq/strive-valorant.jpg", "/local/shots/valorant-1.jpg"],
+      features: ["Aimbot with FOV circle and recoil control", "Box ESP, bones, health and range", "Radar and team check"],
+      details: "Valorant private with aimbot, ESP and radar for Windows 10 or 11. Pick a day, week, month or lifetime key. Keys are delivered through our Discord, and our team is there if you need a hand with setup.",
+      requirements: ["Windows 10 or 11"],
+      groups: [
+        ["Aimbot", ["Enable Aimbot", "Visibility check", "Draw FOV circle", "Draw target traces", "FOV radius", "Recoil control", "Aim trap", "X speed", "Y speed", "Aiming range", "Hitbox", "Aim hotkey"]],
+        ["Visuals", ["Box ESP", "Showline", "Show health", "Show range", "Show head", "Show holding", "Show skill / trap", "Show teammate", "Show warning", "Radar ESP", "Show bones", "Show rank", "Visibility check", "Team check"]],
+        ["Radar", ["Radar"]]
+      ],
+      groupSubs: { "Aimbot": "Advanced Targeting Options.", "Visuals": "Enhance Situational Awareness.", "Radar": "Additional Gameplay Enhancements." },
+      os: "Windows 10 or 11",
+      plans: [{ n: "1 Day", p: 7.99, v: 427822 }, { n: "1 Week", p: 29.99, v: 427824 }, { n: "1 Month", p: 49.99, v: 427825, pop: true }, { n: "Lifetime", p: 249.99, v: 427826 }]
     }
   ];
   // site.js gives every product its add-on (AnyDesk support) when it loads, before these exist: do the same here

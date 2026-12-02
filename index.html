@@ -26,54 +26,103 @@ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/local/nx.css">
+<link rel="stylesheet" href="/local/nx-theme.css">
+<style>.dv-find svg,.nx-search svg,.nx-btn svg{width:18px;height:18px;max-width:24px;max-height:24px}</style>
 </head>
 <body class="nx">
-<main>
-  <section class="nx-hero">
-    <div class="nx-w">
-      <div class="nx-hero-copy">
-        <a class="nx-badge" href="/fortnite-ai"><i></i>Fortnite AI Aim is live <b>NEW</b></a>
-        <h1>Strive for the best<br>with our <span>Premium Game Tools</span></h1>
-        <p>Tools for Fortnite, Rainbow Six, Rust and Retrac, delivered the moment you pay. Live product status and real people in Discord whenever you need help.</p>
-        <div class="nx-row"><a class="nx-btn p" href="/products">BROWSE STORE</a><a class="nx-btn g" data-discord href="#" target="_blank" rel="noopener">JOIN DISCORD</a></div>
+<main class="dv">
+  <section class="dv-hero">
+    <div class="dv-streak l"></div><div class="dv-streak r"></div>
+    <div class="dv-art l" aria-hidden="true"></div><div class="dv-art r" aria-hidden="true"></div>
+    <div class="dv-in">
+      <h1>Premium game tools<span>with 24/7 support</span></h1>
+      <div class="dv-ctas"><a class="nx-btn p" href="/products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>Browse the store</a><a class="nx-btn g" data-discord href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join our Discord</a></div>
+      <form class="dv-find" id="dvFind" role="search" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search your game..." aria-label="Search your game"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      <div class="dv-stats" aria-label="Store highlights">
+        <div><span class="n g"><em><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></em><span id="stAvg">&ndash;</span></span><small id="stRev">Customer reviews</small></div>
+        <div><span class="n b" id="stProd">&ndash;</span><small>Products Available</small></div>
+        <div><span class="n o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5h16"/><path d="M9 20v-5h6v5"/></svg>Instant</span><small>Digital delivery</small></div>
       </div>
-      <div class="nx-hero-art" aria-hidden="true"><img src="/local/cards/hero.webp" alt="" fetchpriority="high"></div>
     </div>
   </section>
 
-  <div class="nx-w nx-crumb"><div><a href="/">Home</a>
-    <p class="nx-cx">
-      <a href="/mini-games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>Try it free</a>
-      <a href="/rewards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Rewards</a>
-      <a href="/affiliates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14a6.5 6.5 0 0 1 3 6"/></svg>Affiliates</a>
-      <a href="/blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg>Blog</a>
-      <a href="#support" data-support><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/></svg>Support</a>
-      <a data-discord href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-5.2A8 8 0 1 1 21 12z"/></svg>Discord</a>
-    </p></div></div>
+  <section class="dv-show">
+    <div class="dv-frame"><video src="/local/hero-trailer.mp4" poster="/local/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+  </section>
+  <ul class="dv-strip">
+    <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Live status</li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Instant Delivery</li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Free Updates</li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Secure Checkout</li>
+  </ul>
 
-  <div class="nx-w nx-main nx-full">
-    <section class="nx-panel" aria-labelledby="gamesH">
-      <h3 id="gamesH">Games &amp; products <a href="/products">View all</a></h3>
-      <div class="nx-tiles" id="tiles"></div>
-    </section>
-  </div>
+  <section class="dv-sec">
+    <h2 class="dv-h">Find your game. <span>Start winning.</span></h2>
+    <div class="dv-marq" id="dvMarq"></div>
+  </section>
 
-  <section class="nx-w nx-sec">
-    <div class="nx-head"><h2>Why Choose <span>Strive</span></h2></div>
-    <div class="nx-why">
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/></svg></span><h3>24/7 Ticket Support</h3><p>Setup help, delivery questions or a HWID reset: open a ticket in our Discord and a real person answers, usually within minutes.</p></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Secure Payments</h3><p>Pay with Cash App or crypto. Checkout runs through our payment provider over an encrypted connection.</p></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg></span><h3>Instant Delivery</h3><p>Your key and setup guide land in your inbox as soon as the payment clears. Updates are free for as long as your key is active.</p></div>
+  <section class="dv-feat">
+    <div class="dv-menu" id="dvMenu">
+      <div class="dv-mbar"><i></i><i></i><i></i><span>Strive</span><em>Undetected</em></div>
+      <div class="dv-mtabs" role="tablist">
+        <button type="button" role="tab" class="on" data-tab="visuals">Visuals</button><button type="button" role="tab" data-tab="aimbot">Aimbot</button><button type="button" role="tab" data-tab="movement">Movement</button><button type="button" role="tab" data-tab="misc">Misc</button>
+      </div>
+      <div class="dv-mbody">
+        <div class="dv-mlist" id="dvList" role="tabpanel"></div>
+        <div class="dv-mprev" id="dvPrev">
+          <svg class="pv-snap" viewBox="0 0 300 400" preserveAspectRatio="none"><line x1="150" y1="400" x2="150" y2="366"/></svg>
+          <div class="pv-p">
+            <img src="/local/esp-player.png" alt="">
+            <svg class="pv-skel" viewBox="0 0 238 619"><g stroke="#6bb8d3" stroke-width="4" stroke-linecap="round" fill="none"><path d="M100 100v28M100 128 48 160M100 128l72 22M48 160 22 250M172 150l28 95M22 250 18 322M200 245l-5 77M100 128v190M100 318 80 455M100 318l35 137M80 455 60 570M135 455l20 115"/></g><g fill="#bfe6f2"><circle cx="100" cy="70" r="7"/><circle cx="48" cy="160" r="6"/><circle cx="172" cy="150" r="6"/><circle cx="22" cy="250" r="6"/><circle cx="200" cy="245" r="6"/><circle cx="100" cy="318" r="6"/><circle cx="80" cy="455" r="6"/><circle cx="135" cy="455" r="6"/></g></svg>
+            <div class="pv-box"></div>
+            <div class="pv-name">Enemy &middot; 100hp</div>
+            <div class="pv-hp"><i></i></div>
+            <div class="pv-dist">62m</div>
+            <div class="pv-fov"></div>
+            <div class="pv-ret"><b></b></div>
+          </div>
+        </div>
+      </div>
+      <div class="dv-mfoot" id="dvFoot">Config: Legit &middot; 240 FPS &middot; 0 detections</div>
+    </div>
+    <div class="dv-copy">
+      <h2 class="dv-h l">Everything you need<br>to <span>stay on</span> top.</h2>
+      <p class="dv-sub">Tools that work and people who answer.</p>
+      <ul class="dv-pts">
+        <li><b>Product status.</b> Check the status before you play.</li>
+        <li><b>Instant delivery.</b> Your license key and setup guide arrive by email.</li>
+        <li><b>Regular updates.</b> Follow product announcements in our Discord.</li>
+        <li><b>Real support.</b> Get help from the Strive team.</li>
+      </ul>
+      <a class="nx-btn p" href="/products">Browse the store</a>
     </div>
   </section>
 
-  <section class="nx-w nx-sec" id="reviews" hidden>
-    <div class="nx-rev-top">
-      <h2>What players <span>say</span></h2>
-      <div class="score"><b id="rvAvg">4.9</b><span id="rvSub">from Discord vouches</span></div>
-      <div class="nx-arrows"><button type="button" data-dir="-1" aria-label="Previous">&#8249;</button><button type="button" data-dir="1" aria-label="Next">&#8250;</button></div>
+  <section class="dv-sec" id="reviews" hidden>
+    <h2 class="dv-h">Players don't <span>hold back.</span></h2>
+    <p class="dv-sub">Customer experiences with Strive. <b id="rvAvg"></b> <span id="rvSub"></span></p>
+    <div class="dv-revs" id="revs"></div>
+  </section>
+
+  <section class="dv-faq">
+    <h2 class="dv-h">Frequently asked <span>questions</span></h2>
+    <div class="list">
+      <details><summary>How can I get the software after purchasing?</summary><p>Your key and setup guide are emailed to you as soon as the payment clears. You can also find them any time under My Keys.</p></details>
+      <details><summary>How do I check that a product is working?</summary><p>Open the <a href="/status">status page</a>. Every product shows whether it is undetected, updating or down, so you always know before you play.</p></details>
+      <details><summary>How can I contact the Strive team if I need support?</summary><p>Open a ticket in our <a data-discord href="#" target="_blank" rel="noopener">Discord</a>. Setup help, delivery questions and HWID resets are answered by a real person, usually within minutes.</p></details>
+      <details><summary>Which payment methods do you accept?</summary><p>You can pay with Cash App or crypto. Checkout runs through our payment provider over an encrypted connection.</p></details>
+      <details><summary>Where can I read the refund policy?</summary><p>It is on the <a href="/refund">Refund Policy</a> page. If anything is unclear, ask in a ticket before you buy.</p></details>
     </div>
-    <div class="nx-revs" id="revs"></div>
+  </section>
+
+  <section class="dv-steps">
+    <h2 class="dv-h">First match in <span>under 10 minutes.</span></h2>
+    <ol>
+      <li><b>Pick your game</b><p>Explore Strive tools for your favourite games, then choose a product and licence length from the store.</p></li>
+      <li><b>Complete checkout</b><p>Pay securely with Cash App or crypto.</p></li>
+      <li><b>Load in</b><p>Check your email for your licence key and setup guide. Open a ticket if you need help.</p></li>
+    </ol>
+    <a class="nx-btn p" href="/products">Browse the store</a>
   </section>
 </main>
 
@@ -86,40 +135,45 @@ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();
   const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const from = list => { const ps = list.filter(p => !p.soon && !p.dev).flatMap(p => p.plans.map(x => x.p)); return ps.length ? Math.min(...ps) : null; };
 
-  // [name, card art, product slug | category]. The store's own cards in the product boxes' colours, Retrac made in
-  // the same style (all from /local/recolor.html). Call of Duty and Valorant tiles are taken off for now
-  // (their cards are still in local/cards: card-call-of-duty.webp, card-valorant.webp).
+  document.getElementById("stProd").textContent = CONFIG.products.filter(p => !p.soon && !p.dev).length + "+";
+  // hero search: straight to the matching product, or the store
+  document.getElementById("dvFind").addEventListener("submit", e => {
+    e.preventDefault(); const q = e.target.querySelector("input").value.trim().toLowerCase();
+    const m = q ? CONFIG.products.filter(p => (p.name + " " + p.game + " " + (p.type || "")).toLowerCase().includes(q)) : [];
+    location.href = m.length ? "/" + m[0].slug : "/products";
+  });
+
+  // [name, card art, product slug | category]. Only Strive's own products (the store's own cards).
   const TILES = [
-    ["Fortnite", "/local/cards/card-fortnite.webp", { cat: "Fortnite" }],   // all Fortnite cheats: Private, AI Aim, Slotted
-    ["Rainbow Six", "/local/cards/card-rainbow-six.webp", { cat: "Rainbow Six Siege" }],
-    ["HWID Spoofer", "/local/cards/card-hwid-spoofer.webp", { cat: "HWID Spoofer" }],
-    ["Rust", "/local/cards/card-rust.webp", { cat: "Rust" }],
-    ["Retrac", "/local/cards/card-retrac.webp", { cat: "Retrac" }],
-    ["FN Accounts", "/local/cards/card-fn-accounts.webp", { cat: "Fortnite Accounts" }],
-    ["Chest Cheat", "/local/cards/card-chest-cheat.webp", "chest-cheat"],   // announced, not released: "SOON" + "In development", links to its page
-    ["Rob Run", "/local/cards/card-rob-run.webp", "rob-run"]
+    ["HWID Spoofer", "/local/banners/strive-hwid-spoofers.jpg", { cat: "HWID Spoofer" }],
+    ["Fortnite", "/local/banners/strive-fortnite.jpg", { cat: "Fortnite" }],
+    ["Rust", "/local/banners/strive-rust.jpg", { cat: "Rust" }],
+    ["Rob Run", "/local/banners/strive-rob-run.jpg", "rob-run"],
+    ["Arc Raiders", "/local/banners/strive-arc-raiders.jpg", "arc-raiders"],
+    ["Wardogs", "/local/banners/strive-wardogs.jpg", "wardogs"],
+    ["Apex Legends", "/local/banners/strive-apex-legends.jpg", "apex-legends"],
+    ["Valorant", "/local/banners/strive-valorant.jpg", "valorant"]
   ];
-  const art = a => nxArt(a); // shared with the other pages (local/nx-layout.js)
+  const art = a => nxArt(a);
   const listFor = t => typeof t[2] === "string" ? CONFIG.products.filter(p => p.slug === t[2]) : CONFIG.products.filter(p => gameOf(p) === t[2].cat);
   const hrefFor = (t, list) => typeof t[2] === "string" ? "/" + t[2] : list.length === 1 ? "/" + list[0].slug : "/products?category=" + slugify(t[2].cat);
-
   const RANK = { down: 3, updating: 2, "": 1 };
   const worst = (list, live) => {
     let best = null;
-    // products still in development (announced, not released) don't set a game's status
     list.filter(p => !(p.dev && p.plans && p.plans.every(x => !x.p))).forEach(p => { const s = statusOf(p, live); const cls = s && STATUS[s] ? STATUS[s][1] : null; if (cls != null && (best == null || RANK[cls] > RANK[best.cls])) best = { cls, label: STATUS[s][0] }; });
     return best;
   };
-
   const draw = live => {
-    document.getElementById("tiles").innerHTML = TILES.map(t => {
+    const card = t => {
       const list = listFor(t), price = from(list), st = worst(list, live);
       const unreleased = list.length && list.every(p => p.dev && p.plans && p.plans.every(x => !x.p));
       const dot = st ? (st.cls || "") : "none";
       return `<a class="nx-tile" href="${hrefFor(t, list)}" aria-label="${esc(t[0])}">${art(t[1])}
         <span class="nx-price${price == null ? " soon" : ""}">${price == null ? "SOON" : "<small>From</small>" + money(price)}</span>
         <span class="nx-chip"><i class="${dot}"></i>${unreleased ? "In Development" : st ? esc(st.label) : "Status"}</span></a>`;
-    }).join("");
+    };
+    const half = Math.ceil(TILES.length / 2), rows = [TILES.slice(0, half), TILES.slice(half)];
+    document.getElementById("dvMarq").innerHTML = rows.map((r, i) => { const h = r.map(card).join(""); return `<div class="dv-row${i ? " rev" : ""}"><div class="dv-track">${h}${h}${h}</div></div>`; }).join("");
   };
   draw({});
   Api.status().then(draw);
@@ -127,16 +181,41 @@ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();
   // reviews from the Discord /vouch command
   Api.get("/api/vouches").then(d => {
     if (!d || !d.total) return;
-    document.getElementById("rvAvg").textContent = d.average.toFixed(1) + "/5";
-    document.getElementById("rvSub").textContent = "from " + d.total + " Discord vouch" + (d.total === 1 ? "" : "es");    document.getElementById("revs").innerHTML = d.reviews.slice(0, 16).map(r => `<article class="nx-rev">
+    const avg = d.average.toFixed(1) + "/5";
+    document.getElementById("rvAvg").textContent = avg;
+    document.getElementById("stAvg").textContent = avg; document.getElementById("stRev").textContent = d.total + " Discord review" + (d.total === 1 ? "" : "s");
+    document.getElementById("rvSub").textContent = "from " + d.total + " Discord vouch" + (d.total === 1 ? "" : "es");
+    const h = d.reviews.slice(0, 16).map(r => `<article class="nx-rev">
       <div class="st">${"★".repeat(r.stars)}<span>${"★".repeat(5 - r.stars)}</span></div>
       <p>${esc(cleanMsg(r.message))}</p>
       <footer>${r.avatar ? `<img src="${esc(r.avatar)}" alt="" loading="lazy">` : ""}<b>${esc(r.username || "Customer")}</b></footer></article>`).join("");
+    document.getElementById("revs").innerHTML = `<div class="dv-row"><div class="dv-track">${h}${h}</div></div>`;
     document.getElementById("reviews").hidden = false;
   }).catch(() => { });
-  document.querySelectorAll(".nx-arrows button").forEach(b => b.addEventListener("click", () => {
-    const row = document.getElementById("revs"); row.scrollBy({ left: row.clientWidth * Number(b.dataset.dir), behavior: "smooth" });
-  }));
+  // interactive menu: tabs swap the option list, switches change the preview next to it
+  { const TABS = {
+      visuals: [["esp", "Player ESP", 1], ["box", "Box ESP", 1], ["skel", "Skeleton", 1], ["chams", "Chams", 0], ["hp", "Health Bar", 1], ["dist", "Distance", 1], ["snap", "Snaplines", 0]],
+      aimbot: [["aim", "Enable Aimbot", 1], ["fov", "Draw FOV", 1], ["head", "Target Head", 1], ["vis", "Visible Only", 1], ["smooth", "Smoothing", 1], ["key", "Hold Aim Key", 0]],
+      movement: [["bhop", "Bunny Hop", 0], ["recoil", "Recoil Control", 1], ["sprint", "Sprint Boost", 0], ["strafe", "Auto Strafe", 0], ["jump", "Jump Assist", 0]],
+      misc: [["stream", "Streamproof", 1], ["sound", "Sound Alerts", 0], ["rage", "Rage Config", 0], ["fps", "Show FPS", 1], ["notif", "Notifications", 1]]
+    }, ST = {}; Object.values(TABS).flat().forEach(([k, , v]) => ST[k] = !!v);
+    const menu = document.getElementById("dvMenu"), list = document.getElementById("dvList"), prev = document.getElementById("dvPrev"), foot = document.getElementById("dvFoot");
+    let tab = "visuals";
+    const apply = () => {
+      ["esp", "box", "skel", "chams", "hp", "dist", "snap", "aim", "fov", "head"].forEach(k => prev.classList.toggle("x-" + k, ST[k]));
+      prev.classList.toggle("x-lock", ST.aim); prev.classList.toggle("x-fovon", ST.aim && ST.fov);
+      foot.textContent = "Config: " + (ST.rage ? "Rage" : "Legit") + (ST.fps ? " \u00b7 240 FPS" : "") + " \u00b7 0 detections";
+    };
+    const draw = () => {
+      list.innerHTML = TABS[tab].map(([k, label]) => `<div class="${ST[k] ? "on" : ""}" data-k="${k}" role="switch" aria-checked="${ST[k]}" tabindex="0">${label}<u></u></div>`).join("");
+      menu.querySelectorAll(".dv-mtabs button").forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    };
+    const flip = row => { const k = row && row.dataset.k; if (!k) return; ST[k] = !ST[k]; row.classList.toggle("on", ST[k]); row.setAttribute("aria-checked", ST[k]); apply(); };
+    list.addEventListener("click", e => flip(e.target.closest("[data-k]")));
+    list.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(e.target.closest("[data-k]")); } });
+    menu.querySelector(".dv-mtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.tab; draw(); } });
+    draw(); apply();
+  }
 })();
 </script>
 </body>
