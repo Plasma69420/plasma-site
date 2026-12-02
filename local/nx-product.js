@@ -12,7 +12,7 @@
     const h = document.createElement("div"); h.className = "dv-pheader";
     h.innerHTML = `<nav class="dv-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/products">Store</a><span>&rsaquo;</span><a href="/products?category=${slug}">${esc(cat)}</a><span>&rsaquo;</span><b>${esc(p.name)}</b></nav>
       <h1>${title}</h1><p>Choose your license. <a href="#" data-buy>Start playing.</a></p>
-      <div class="dv-pchips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg>Instant delivery</span><a href="/status"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Check product status</span></a></div>`;
+      <div class="dv-pchips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg>Fast delivery</span><a href="/status"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Check product status</span></a></div>`;
     lp.parentNode.insertBefore(h, lp);
     // the old "Back to products" link and the page's own big title would repeat it
     const back = document.querySelector("main a.back"); if (back) back.style.display = "none";
@@ -24,7 +24,7 @@
   const extras = () => {
     const fine = document.querySelector(".lp-fine"); if (!fine || document.querySelector(".dv-pchips2")) return;
     const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-    fine.insertAdjacentHTML("afterend", `<div class="dv-pchips2"><span>${ic('<path d="m13 2-9 12h7l-1 8 9-12h-7z"/>')}Instant Delivery</span><span>${ic('<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>')}Live Status</span><span>${ic('<path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/>')}Free Updates</span><span>${ic('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/>')}24/7 Support</span></div>
+    fine.insertAdjacentHTML("afterend", `<div class="dv-pchips2"><span>${ic('<path d="m13 2-9 12h7l-1 8 9-12h-7z"/>')}Fast Delivery</span><span>${ic('<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>')}Live Status</span><span>${ic('<path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/>')}Free Updates</span><span>${ic('<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/>')}24/7 Support</span></div>
       <div class="dv-pnote">${ic('<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>')}<span>Your key and setup guide arrive by email right after payment, and the Strive team is on Discord if you need help.</span></div>
       <button type="button" class="dv-pfeat">View product features &darr;</button>`);
     document.querySelector(".dv-pfeat").addEventListener("click", () => { const d = document.querySelector(".lp-desc, .lp-tabs"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); });

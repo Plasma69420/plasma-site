@@ -103,7 +103,7 @@ document.body.insertAdjacentHTML("beforeend", `
   <div class="nx-w nx-fgrid">
     <div class="fz-about">
       <a class="fz-logo" href="/" aria-label="Strive Cheats"><img src="/img/logo.png" alt=""><b>STRIVE</b></a>
-      <p>Strive provides game tools and HWID spoofers with instant digital delivery and dedicated 24/7 customer support. Check the live status page before you buy, read what other players say in the reviews, and open a ticket whenever you need help.</p>
+      <p>Strive provides game tools and HWID spoofers with fast digital delivery and dedicated 24/7 customer support. Check the live status page before you buy, read what other players say in the reviews, and open a ticket whenever you need help.</p>
       <p class="comm">Join the Strive community for product news, guides and support.</p>
       <a class="fz-mini" href="/reviews"><span class="top"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i><b class="g" id="ftAvg">Reviews</b></span><small>Customer Reviews</small></a>
       <a class="fz-mini" href="${CONFIG.tickets || CONFIG.discord}" target="_blank" rel="noopener"><span class="top">${I.support}<b class="o">24/7 Support</b></span><small>Dedicated Strive Support</small></a>
@@ -336,11 +336,11 @@ document.body.insertAdjacentHTML("beforeend", `
       ["CPU", winF && /intel|amd/i.test(winF) ? "Intel & AMD" : "Intel & AMD"],
       acF && ["Anti-cheat", acF.replace(/^fully\s+(\w)/i, (_, c) => c.toUpperCase())],
       ldF && ["Loader", ldF],
-      ["Delivery", "Instant, key sent by email"],
+      ["Delivery", ["rust-private", "rob-run", "wardogs", "apex-legends", "valorant", "chest-cheat"].includes(prod.slug) ? "Key sent through a Discord ticket" : ["fortnite-private", "fortnite-ai", "temp-spoofer"].includes(prod.slug) ? "By email or Discord ticket, by plan" : "Fast, key sent by email"],
       prod.updated && ["Last updated", prod.updated]
     ].filter(Boolean);
     const rest = feats.filter(f => f !== winF && f !== acF && f !== ldF);
-    const why = ["<b>Instant delivery:</b> your key arrives the moment you pay", "<b>24/7 support:</b> real people in our Discord", "<b>Free updates</b> for as long as your key is active",
+    const why = ["<b>Fast delivery:</b> your key by email, or through a Discord ticket", "<b>24/7 support:</b> real people in our Discord", "<b>Free updates</b> for as long as your key is active",
       "<b>Live status page</b> so you always know it's safe", "<b>Secure checkout</b> with Cash App or crypto"];
     const li = a => a.map(x => `<li>${x}</li>`).join("");
     const box = (icon, title, items) => `<div class="nx-box"><h4><i>${icon}</i>${title}</h4><ul>${items}</ul></div>`;

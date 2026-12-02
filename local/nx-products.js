@@ -12,7 +12,7 @@
   const items = [
     {
       slug: "chest-cheat", name: "Chest Cheat", type: "Private", game: "Fortnite", img: "/local/cards/box-chest-cheat.webp", desc: "Chest Cheat for Fortnite. Available for a limited time.",
-      features: ["Chest Cheat for Fortnite", "Limited time only", "Instant key delivery and Discord support"],
+      features: ["Chest Cheat for Fortnite", "Limited time only", "Key sent through a Discord ticket"],
       details: "Chest Cheat for Fortnite is only available for a limited time. Keys are delivered through our Discord, and our team is there if you need a hand with setup.",
       slotNote: "Chest Cheat is only available for a limited time.",
       groups: [["Chest Cheat", ["Made for Fortnite", "Available for a limited time only", "Delivered through our Discord", "Same Discord support as every Strive product"]]],
@@ -21,7 +21,7 @@
     },
     {
       slug: "rob-run", name: "Rob Run", type: "Private", game: "Rob Run", img: "/local/cards/box-rob-run.webp", desc: "Rob Run (Steam) tool.",
-      features: ["Made for Rob Run on Steam", "Day, week, month and lifetime keys", "Instant key delivery and Discord support"],
+      features: ["Made for Rob Run on Steam", "Day, week, month and lifetime keys", "Key sent through a Discord ticket"],
       details: "Our Rob Run tool is made for Rob Run, the multiplayer crime game on Steam. Pick a day, week, month or lifetime key. Keys are delivered through our Discord, and our team is there if you need a hand with setup.",
       groups: [["Rob Run", ["Made for Rob Run on Steam", "Day, 3 day, week, month and lifetime keys", "Delivered through our Discord", "Same Discord support as every Strive product"]]],
       os: "Windows 10/11",

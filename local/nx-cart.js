@@ -35,7 +35,7 @@
         <div class="qt"><button type="button" data-a="dec" ${at} aria-label="Less">&minus;</button><span>${i.qty}</span><button type="button" data-a="inc" ${at} aria-label="More">+</button></div></div>
         <div class="pr"><button type="button" class="rm" data-a="rm" ${at} aria-label="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><b>${usd(unit * i.qty)}</b></div></div>`;
     }).join("") : `<div class="em"><p>Your cart is empty.</p><a class="nx-btn p" href="/products">Browse the store</a></div>`;
-    document.getElementById("dvDrF").innerHTML = items.length ? `<div class="sub"><span>Subtotal</span><b>${usd(Cart.total())}</b></div><a class="nx-btn p" href="/cart">Review &amp; Checkout</a><p>Pay with Cash App or crypto (Solana). Your key is sent through a Discord ticket.</p>` : "";
+    document.getElementById("dvDrF").innerHTML = items.length ? `<div class="sub"><span>Subtotal</span><b>${usd(Cart.total())}</b></div><a class="nx-btn p" href="/cart">Review &amp; Checkout</a><p>Pay with Cash App or crypto (Solana). Keys arrive by email or through a Discord ticket.</p>` : "";
   };
   const open = () => { build(); render(); box.classList.add("on"); box.setAttribute("aria-hidden", "false"); const o = document.getElementById("dvOv"); o.hidden = false; requestAnimationFrame(() => o.classList.add("on")); document.body.classList.add("dv-noscroll"); };
   const close = () => { if (!box) return; box.classList.remove("on"); box.setAttribute("aria-hidden", "true"); const o = document.getElementById("dvOv"); o.classList.remove("on"); setTimeout(() => { o.hidden = true; }, 250); document.body.classList.remove("dv-noscroll"); };
@@ -48,6 +48,10 @@
   if (seg === "cart") {
     document.body.classList.add("nx-cartpage");
     const PAY = ["Cash App", "Crypto (Solana)"];
+    // plans delivered through a Discord ticket (SellApp "Static Value"); every other plan sends its key by email
+    const TICKET_SLUGS = new Set(["rust-private", "rob-run", "wardogs", "apex-legends", "valorant", "chest-cheat"]);
+    const TICKET_V = new Set([416469, 420433, 420436, 420437, 425025, 421204]);
+    const isTicket = i => { const p = productBy(i.slug), pl = p && p.plans[i.plan]; return TICKET_SLUGS.has(i.slug) || !!(pl && TICKET_V.has(pl.v)); };
     const draw = () => {
       const wrap = document.querySelector(".wrap"), go = document.getElementById("go"); if (!wrap || !go) return;
       let cp = document.getElementById("dvCp");
@@ -58,10 +62,10 @@
       cp.innerHTML = `<div class="dv-cp-h"><h1>Your Cart</h1><a href="/products">&lsaquo; Continue shopping</a></div>
         <div class="dv-cp-g"><div class="dv-cp-l">${items.map(i => {
           const p = productBy(i.slug), plan = p.plans[i.plan], at = `data-s="${esc(i.slug)}" data-p="${i.plan}" data-any="${i.any ? 1 : 0}"`;
-          return `<div class="dv-ci"><img src="${esc(p.img)}" alt=""><div class="in"><b>${esc(p.name)} <span>&middot; ${esc(plan.n)}${i.any ? " + AnyDesk support" : ""}</span></b><small>Key sent through a Discord ticket</small>
+          return `<div class="dv-ci"><img src="${esc(p.img)}" alt=""><div class="in"><b>${esc(p.name)} <span>&middot; ${esc(plan.n)}${i.any ? " + AnyDesk support" : ""}</span></b><small>${isTicket(i) ? "Key sent through a Discord ticket" : "Key sent by email after payment"}</small>
             <div class="ctl"><button type="button" data-a="dec" ${at} aria-label="Less">&minus;</button><span>${i.qty}</span><button type="button" data-a="inc" ${at} aria-label="More">+</button><button type="button" class="rm" data-a="rm" ${at}>Remove</button></div></div>
             <div class="pr">${usd(Cart.unit(i) * i.qty)} USD</div></div>`; }).join("")}</div>
-          <div class="dv-cp-r"><div class="dv-box"><b>Your email. Your order.</b><p>Enter your email at checkout so we can send you the order.</p><p>Then open a ticket in our <a data-discord href="#" target="_blank" rel="noopener">Discord</a> with your invoice ID to get your key.</p></div>
+          <div class="dv-cp-r"><div class="dv-box"><b>Your email. Your order.</b><p>Enter your email at checkout so we can send you the order.</p>${items.some(isTicket) ? `<p>For ticket plans, open a ticket in our <a data-discord href="#" target="_blank" rel="noopener">Discord</a> with your invoice ID to get your key.</p>` : ""}</div>
             <div class="dv-box dv-sum"><div class="row"><span>Regular price</span><b>${usd(Cart.total())} USD</b></div><div class="tot"><span>Cart total</span><b>${usd(Cart.total())} USD</b></div>
               ${blocked ? `<p class="dv-warn">${warn.innerHTML}</p>` : ""}<a class="dv-pay" id="dvGo" href="/checkout">Continue to payment</a></div>
             <p class="dv-disc">Have a discount code? Add it at checkout.</p>

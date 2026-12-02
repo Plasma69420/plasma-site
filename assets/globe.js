@@ -68,7 +68,7 @@
     if (!vis.length) return;
     const c = vis[Math.floor(Math.random() * vis.length)], p = list[Math.floor(Math.random() * list.length)], pl = p.plans[Math.floor(Math.random() * p.plans.length)];
     const el = document.createElement("div"); el.className = "glc";
-    el.innerHTML = '<i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div><small>Instant delivery</small><b>' + c[0] + ' <em>· ' + c[1] + '</em></b><span>' + p.name + ' · ' + pl.n + '</span></div><strong>' + money(pl.p) + '</strong>';
+    el.innerHTML = '<i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div><small>Fast delivery</small><b>' + c[0] + ' <em>· ' + c[1] + '</em></b><span>' + p.name + ' · ' + pl.n + '</span></div><strong>' + money(pl.p) + '</strong>';
     cardsEl.appendChild(el); requestAnimationFrame(() => el.classList.add("on"));
     active.push({ city: c, el, born: performance.now() });
     if (active.length > 2) { const old = active.shift(); old.el.classList.remove("on"); setTimeout(() => old.el.remove(), 400); }

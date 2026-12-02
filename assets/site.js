@@ -62,9 +62,9 @@ const CONFIG = {
       features: ["Customizable aimbot and targeting", "Player, loot & distance ESP", "Controller & keyboard support"],
       details: "Take your Rust experience to the next level with Rust Private, featuring a powerful selection of customizable features, a clean interface, and regular updates designed around a smooth user experience.",
       groups: [
-        ["System Information", ["Controller & Keyboard Support", "Private Access", "Instant License Delivery", "Frequent Updates", "Windows 10 & Windows 11 Support", "Easy Setup Guide Included", "Dedicated Customer Support"]],
+        ["System Information", ["Controller & Keyboard Support", "Private Access", "License via Discord Ticket", "Frequent Updates", "Windows 10 & Windows 11 Support", "Easy Setup Guide Included", "Dedicated Customer Support"]],
         ["Features", ["Aimbot: customizable targeting and aim settings", "ESP: player information, boxes, distance & more", "Player ESP: track players with ease", "Loot ESP: easily locate relevant items", "Custom Targeting: configure targeting to your preferences", "Fully Configurable: adjust features to your playstyle", "Clean Interface: modern and easy to navigate"]],
-        ["Why Choose Rust Private?", ["Instant Delivery: immediate access after purchase", "Private Access: exclusive software access", "Powerful Features: aimbot, ESP and more", "Easy Configuration: simple and intuitive settings", "Clean Interface: modern and straightforward design", "Regular Updates: ongoing development and compatibility updates", "Simple Setup: setup guide included", "Dedicated Support: assistance whenever you need it"]]
+        ["Why Choose Rust Private?", ["Ticket Delivery: your key is sent through a Discord ticket after purchase", "Private Access: exclusive software access", "Powerful Features: aimbot, ESP and more", "Easy Configuration: simple and intuitive settings", "Clean Interface: modern and straightforward design", "Regular Updates: ongoing development and compatibility updates", "Simple Setup: setup guide included", "Dedicated Support: assistance whenever you need it"]]
       ],
       plans: [{ n: "1 Day", p: 8.99, v: 419837 }, { n: "3 Day", p: 17.99, v: 419838 }, { n: "7 Day", p: 29.99, v: 419839 }, { n: "30 Day", p: 59.99, v: 419840 }]
     },
@@ -122,11 +122,11 @@ const CONFIG = {
       slug: "fortnite-ai", name: "Fortnite AI Aim", type: "AI Aimbot", game: "Fortnite", img: "/img/box-fortnite-ai.png", gallery: ["/img/box-fortnite-ai.png"],
       desc: "AI-powered external aimbot for Fortnite with Rage Mode, precision FOV targeting, and smooth human-like movements.",
       features: ["AI confidence targeting model", "Rage Mode for aggressive play", "Adjustable FOV (up to 184) and ADS tracking (up to 182)", "Smooth human-like aim movements", "External overlay — no game injection", "Fully undetected (EAC safe)", "Windows 10 & 11, Intel & AMD"],
-      details: "Fortnite AI Aim is an external AI-powered aimbot that uses a lightweight detection model to lock onto enemies without touching the game's memory. It features Rage Mode for high-aggression play, fully adjustable FOV (up to 184) and ADS targeting (up to 182), and smooth human-like aim movements that keep your behavior natural. Runs as an external overlay with no game injection — EAC safe on Windows 10 and 11 (Intel & AMD). Keys are delivered instantly after purchase.",
+      details: "Fortnite AI Aim is an external AI-powered aimbot that uses a lightweight detection model to lock onto enemies without touching the game's memory. It features Rage Mode for high-aggression play, fully adjustable FOV (up to 184) and ADS targeting (up to 182), and smooth human-like aim movements that keep your behavior natural. Runs as an external overlay with no game injection — EAC safe on Windows 10 and 11 (Intel & AMD). Keys are delivered after purchase.",
       groups: [
         ["AI Targeting", ["AI confidence detection model", "Rage Mode for high-aggression play", "Adjustable FOV up to 184", "ADS tracking up to 182", "Smooth aim — mimics human movement", "Target bone selection (head, chest)"]],
         ["Security", ["External overlay — zero game injection", "EAC safe and regularly updated", "Stream-proof rendering"]],
-        ["System", ["Windows 10 & 11", "Intel & AMD CPUs", "Instant key delivery", "Discord support included"]]
+        ["System", ["Windows 10 & 11", "Intel & AMD CPUs", "Fast key delivery", "Discord support included"]]
       ],
       plans: [{ n: "3 Days", p: 7.00, v: 425025 }, { n: "7 Days", p: 14.99, v: 425026 }, { n: "30 Days", p: 25.00, v: 425027 }, { n: "Lifetime", p: 50.00, v: 425028 }]
     },
@@ -215,7 +215,7 @@ const trustHtml = (() => {
     [L, "Secure SSL"],
     ['<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>', "Secure Checkout"],
     [L + '<circle cx="12" cy="15.5" r="1.3"/>', "SSL Encrypted"],
-    ['<path d="M13 3 5 13h6l-1 8 8-10h-6l1-8Z"/>', "Instant Delivery"]
+    ['<path d="M13 3 5 13h6l-1 8 8-10h-6l1-8Z"/>', "Fast Delivery"]
   ].map(t => '<span>' + i(t[0]) + t[1] + '</span>').join("") + '</div>';
 })();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -371,7 +371,7 @@ const Api = {
     <div class="fgrid">
       <div class="fcol fabout">
         <a href="/" class="brand" aria-label="Strive Cheats"><img src="/img/logo.png" alt="Strive Cheats"><b>Strive Cheats</b></a>
-        <p>Undetected software and HWID spoofers with instant delivery, guided setup and 24/7 Discord support.</p>
+        <p>Undetected software and HWID spoofers with fast delivery, guided setup and 24/7 Discord support.</p>
         <div class="fsoc2"><a href="${CONFIG.discord}" target="_blank" rel="noopener">Discord</a><a href="${CONFIG.telegram}" target="_blank" rel="noopener">Telegram</a></div>
       </div>
       <div class="fcol"><h5>Shop</h5><a href="/products">All products</a><a href="/status">Live status</a><a href="/reviews">Reviews</a><a href="/blog">Blog</a><a href="/mini-games">Mini Games</a><a href="/rewards">Rewards</a><a href="/affiliates">Affiliates</a><a href="/about">About us</a></div>
@@ -465,7 +465,7 @@ addEventListener("DOMContentLoaded", revealAll);
   const svg = d => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
   const TOPICS = [
     ["Which product is right for me?", svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>'), "Tell us your game, your PC (Windows version, Intel or AMD) and whether you've been banned before. Our team will point you to the right cheat or spoofer."],
-    ["Payments & delivery", svg('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>'), "Keys are delivered instantly after checkout. If your key hasn't arrived or a payment didn't go through, send us your order ID and we'll sort it."],
+    ["Payments & delivery", svg('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>'), "Most keys arrive by email right after checkout; some plans are sent through a Discord ticket. If your key hasn't arrived or a payment didn't go through, send us your order ID and we'll sort it."],
     ["Setup & loading help", svg('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'), "Stuck on install, injection or a spoofer step? Our support team can walk you through it, and AnyDesk help is available."],
     ["Status & updates", svg('<path d="M3 12h4l3-8 4 16 3-8h4"/>'), "Check the live status page first. For update times or questions about a game patch, ask in the Discord where we post every update."],
     ["Something else", svg('<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-5.2A8 8 0 1 1 21 12z"/>'), "Resellers, partnerships, refunds or anything else, open a ticket in our Discord and the team will get back to you fast."]

@@ -9,9 +9,9 @@ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fortnite AI Aim: External AI Aimbot | Strive Cheats</title>
-<meta name="description" content="Fortnite AI Aim from Strive Cheats. AI-powered external aimbot with Rage Mode and precision FOV targeting. Instant key delivery, from $7.00.">
+<meta name="description" content="Fortnite AI Aim from Strive Cheats. AI-powered external aimbot with Rage Mode and precision FOV targeting. Fast key delivery, from $7.00.">
 <link rel="canonical" href="https://strivecheats.store/fortnite-ai">
-<meta property="og:type" content="product"><meta property="og:site_name" content="Strive Cheats"><meta property="og:title" content="Fortnite AI Aim: External AI Aimbot | Strive Cheats"><meta property="og:description" content="Fortnite AI Aim from Strive Cheats. AI-powered external aimbot with Rage Mode and precision FOV targeting. Instant key delivery, from $7.00."><meta property="og:url" content="https://strivecheats.store/fortnite-ai"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="product"><meta property="og:site_name" content="Strive Cheats"><meta property="og:title" content="Fortnite AI Aim: External AI Aimbot | Strive Cheats"><meta property="og:description" content="Fortnite AI Aim from Strive Cheats. AI-powered external aimbot with Rage Mode and precision FOV targeting. Fast key delivery, from $7.00."><meta property="og:url" content="https://strivecheats.store/fortnite-ai"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Fortnite AI Aim","description":"AI-powered external aimbot for Fortnite with Rage Mode, precision FOV targeting, and smooth human-like movements.","brand":{"@type":"Brand","name":"Strive Cheats"},"image":"https://strivecheats.store/img/og.png","url":"https://strivecheats.store/fortnite-ai","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"7.00","highPrice":"50.00","offerCount":4,"availability":"https://schema.org/InStock","url":"https://strivecheats.store/fortnite-ai"}}</script>
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" type="image/png" href="/img/logo.png">
@@ -45,7 +45,7 @@ if (!p) {
       <p>Buying ${esc(p.name)}? Exactly what happens after you click Purchase.</p>
       <div class="hsteps">${steps.map((s, i) => `<div class="hstep"><i>${i + 1}</i><b>${s[0]}</b><p>${s[1]}</p></div>`).join("")}</div>
       <a class="btn btn-ghost abtn2" href="${CONFIG.discord}" target="_blank" rel="noopener">${ico.headset}Need help?</a></div>`;
-  const softSteps = [["Buy your key", "Pick your plan and pay with Cash App or Solana. About 30 seconds."], ["Get the loader", "Your key is emailed to you instantly. Grab the loader in our Discord and follow the 2-minute setup."], ["Queue and play", "Launch the game and play like normal. No sketchy accounts or extra steps."]];
+  const softSteps = [["Buy your key", "Pick your plan and pay with Cash App or Solana. About 30 seconds."], ["Get the loader", "Your key arrives by email, or through a Discord ticket for some plans. Grab the loader in our Discord and follow the 2-minute setup."], ["Queue and play", "Launch the game and play like normal. No sketchy accounts or extra steps."]];
   const totalSlots = p.plans.reduce((s, x) => s + (x.slots || 0), 0);
   let rate = null;
   Api.get("/api/vouches").then(d => { rate = d; if (!p.account) draw(); }).catch(() => { });
@@ -70,7 +70,7 @@ if (!p) {
         <div class="lp-fine" id="fine">Currently down. Join our Discord for updates on when it is back.</div>`
           : avail
           ? `<div class="lp-buy"><button class="btn btn-main" id="buy">${ico.cart.replace("<svg", '<svg width="16" height="16"')}Buy Now</button><button class="btn btn-ghost" id="add">${ico.cart.replace("<svg", '<svg width="16" height="16"')}Add to Cart</button></div>
-        <div class="lp-fine" id="fine">Keys are delivered instantly after payment.</div>`
+        <div class="lp-fine" id="fine">Keys arrive after payment, by email or through a Discord ticket.</div>`
           : `<div class="lp-buy" style="grid-template-columns:1fr"><a class="btn btn-main" href="${CONFIG.tickets}" target="_blank" rel="noopener">Open a ticket to buy</a></div>
         <div class="lp-fine" id="fine">This plan isn't available to buy on the site yet. Open a ticket in our Discord and we'll sort you out.</div>`}
       </div>

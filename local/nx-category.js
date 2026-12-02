@@ -14,7 +14,7 @@
   sec.innerHTML = `<div class="dv-cat">
     <nav class="dv-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/products">Store</a><span>&rsaquo;</span><b>${esc(title.join(" "))}</b></nav>
     <div class="dv-pheader"><h1>${esc(title[0])} <span>${esc(title[1])}</span></h1><p>Choose your software. <a href="#dvCards">Get ready to play.</a></p>
-      <div class="dv-pchips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg>Instant delivery</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/></svg>24/7 Support</span></div></div>
+      <div class="dv-pchips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg>Fast delivery</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/></svg>24/7 Support</span></div></div>
     <div class="dv-chead"><h2>Available products</h2><a href="/status">Check product status &rarr;</a></div>
     <div class="dv-cgrid" id="dvCards"></div></div>`;
   main.prepend(sec);
