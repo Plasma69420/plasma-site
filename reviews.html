@@ -1,92 +1,13 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-<script>/*sg*/(function(){try{var h=location.hostname,ok=/^(www\.)?strivecheats\.store$/.test(h)||h==='localhost'||h==='127.0.0.1'||/\.github\.io$/.test(h)&&h.indexOf('recro')<0&&false;if(!ok){document.documentElement.innerHTML='';location.replace('https://strivecheats.store/');return}if(top!==self){try{top.location=self.location}catch(e){document.documentElement.innerHTML='';location.replace('https://strivecheats.store/')}}}catch(e){}
-var bad=function(e){var t=e.target&&e.target.tagName;return!/^(INPUT|TEXTAREA|SELECT)$/.test(t||'')};
-document.addEventListener('contextmenu',function(e){if(bad(e))e.preventDefault()});
-document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()});
-document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(k==='f12'||(e.ctrlKey&&e.shiftKey&&/^[ijc]$/.test(k))||(e.ctrlKey&&(k==='u'||k==='s'))){e.preventDefault()}});})();</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reviews – Strive Cheats</title>
-<meta name="description" content="Real customer vouches and proof pictures from the Strive Cheats community.">
-<meta name="theme-color" content="#4aa3c2">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Strive Cheats">
-<meta property="og:title" content="Reviews | Strive Cheats">
-<meta property="og:description" content="Real customer vouches and proof pictures from the Strive Cheats community.">
-<meta property="og:url" content="https://strivecheats.store/reviews">
-<meta property="og:image" content="https://strivecheats.store/img/strive-og.gif">
-<meta property="og:image:type" content="image/gif">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="142">
-<meta property="og:image:alt" content="Strive Cheats">
-<meta name="twitter:image" content="https://strivecheats.store/img/strive-og.gif">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Reviews | Strive Cheats">
-<meta name="twitter:description" content="Real customer vouches and proof pictures from the Strive Cheats community.">
-<link rel="canonical" href="https://strivecheats.store/reviews">
-<link rel="icon" type="image/png" href="/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1794118353">
-<link rel="stylesheet" href="/assets/pages.css?v=1794118353">
-<link rel="stylesheet" href="/assets/strive.css?v=1794118353">
-<link rel="stylesheet" href="/assets/v3.css?v=1794261295"><link rel="stylesheet" href="/assets/reviews-v4.css?v=1794173862"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/xmas.css">
-</head>
-<body>
-<main class="rv">
-  <aside class="rv-side">
-    <div><h1>Customer <span>reviews</span></h1><p class="s">Real reviews and pictures from verified buyers.</p></div>
-    <div class="rv-score" id="score" hidden>
-      <div class="rv-big"><b id="avg">0.0</b><span>/ 5</span></div>
-      <div class="rv-st" id="avgStars"></div>
-      <div class="rv-cnt" id="cnt"></div>
-      <div class="rv-bars" id="bars"></div>
-    </div>
-    <div class="rv-cta"><b>Bought a product?</b>Claim the Customer role in our Discord, then run /vouch to add your review.<br><a href="#" data-discord target="_blank" rel="noopener">Open Discord</a></div>
-  </aside>
-  <section class="rv-main">
-    <div class="rv-tabs" id="tabs" hidden><button class="on" data-t="all">All reviews</button><button data-t="pics">Pictures <span id="picCount"></span></button></div>
-    <div class="rv-wall" id="grid"></div>
-    <div class="rv-gal" id="gal" hidden></div>
-    <div class="rv-empty" id="none"><b>No reviews yet</b>Be the first. Claim the Customer role in our Discord, then run /vouch to leave a review.</div>
-  </section>
-</main>
-<div class="rv-lb" id="lb"><img alt=""></div>
-<script src="/assets/site.js?v=1794261295"></script>
-<script>
-const grid = document.getElementById("grid"), gal = document.getElementById("gal"), lb = document.getElementById("lb");
-const pic = r => CONFIG.api + r.proof;
-function show(d) {
-  if (!d || !d.total) { document.getElementById("none").classList.add("on"); return; }
-  const n = Math.round(d.average), dist = [5, 4, 3, 2, 1].map(s => [s, d.reviews.filter(r => r.stars === s).length]);
-  document.getElementById("avg").textContent = d.average.toFixed(1);
-  document.getElementById("avgStars").textContent = "★".repeat(n) + "☆".repeat(5 - n);
-  document.getElementById("cnt").textContent = "Based on " + d.total + " review" + (d.total === 1 ? "" : "s");
-  document.getElementById("bars").innerHTML = dist.map(([s, c]) => '<div><span>' + s + '★</span><i><u style="width:' + (d.reviews.length ? Math.round(c / d.reviews.length * 100) : 0) + '%"></u></i><em>' + c + '</em></div>').join("");
-  document.getElementById("score").hidden = false;
-  const withPics = d.reviews.filter(r => r.proof);
-  grid.innerHTML = d.reviews.map(r => `<article class="rc">${r.proof ? `<a class="pic" data-src="${esc(pic(r))}"><img src="${esc(pic(r))}" alt="Product picture from ${esc(r.username || "a customer")}" loading="lazy"></a>` : ""}
-    <div class="rc-b"><div class="rc-t"><span class="st">${"★".repeat(r.stars)}<span style="opacity:.3">${"★".repeat(5 - r.stars)}</span></span><small>${new Date(r.at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" })}</small></div>
-    <p>${esc(cleanMsg(r.message))}</p><div class="rc-by"><img src="${esc(r.avatar || "https://cdn.discordapp.com/embed/avatars/0.png")}" alt=""><div><b>${esc(r.username || "Customer")}</b><span>✓ VERIFIED BUYER</span></div></div></div></article>`).join("");
-  gal.innerHTML = withPics.map(r => `<a data-src="${esc(pic(r))}"><img src="${esc(pic(r))}" alt="Product picture" loading="lazy"></a>`).join("");
-  if (withPics.length) { document.getElementById("tabs").hidden = false; document.getElementById("picCount").textContent = "(" + withPics.length + ")"; }
-}
-document.getElementById("tabs").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  const pics = b.dataset.t === "pics"; grid.hidden = pics; gal.hidden = !pics;
-});
-Api.get("/api/vouches").then(show).catch(() => { document.getElementById("none").classList.add("on"); });
-document.addEventListener("click", e => {
-  const a = e.target.closest("[data-src]");
-  if (a) { lb.querySelector("img").src = a.dataset.src; lb.classList.add("on"); return; }
-  if (lb.classList.contains("on")) lb.classList.remove("on");
-});
-document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
-</script>
-<script src="/assets/xmas.js"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strive is now Hanzo Cheats</title>
+<link rel="canonical" href="https://hanzocheats.org/reviews">
+<meta property="og:title" content="Strive is now Hanzo Cheats">
+<meta property="og:description" content="Strive has rebranded to Hanzo. Find us at hanzocheats.org.">
+<meta property="og:image" content="https://hanzocheats.org/assets/img/og.jpg">
+<meta name="theme-color" content="#a000ff">
+<meta http-equiv="refresh" content="0; url=https://hanzocheats.org/reviews">
+<script>location.replace("https://hanzocheats.org/reviews");</script>
+</head><body style="background:#0a0a0c;color:#fff;font-family:sans-serif;text-align:center;padding:60px 16px">
+<p>Strive has rebranded to Hanzo.</p><p><a style="color:#c45cff" href="https://hanzocheats.org/reviews">Continue to hanzocheats.org</a></p>
+</body></html>

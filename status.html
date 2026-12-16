@@ -1,96 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<script>/*sg*/(function(){try{var h=location.hostname,ok=/^(www\.)?strivecheats\.store$/.test(h)||h==='localhost'||h==='127.0.0.1'||/\.github\.io$/.test(h)&&h.indexOf('recro')<0&&false;if(!ok){document.documentElement.innerHTML='';location.replace('https://strivecheats.store/');return}if(top!==self){try{top.location=self.location}catch(e){document.documentElement.innerHTML='';location.replace('https://strivecheats.store/')}}}catch(e){}
-var bad=function(e){var t=e.target&&e.target.tagName;return!/^(INPUT|TEXTAREA|SELECT)$/.test(t||'')};
-document.addEventListener('contextmenu',function(e){if(bad(e))e.preventDefault()});
-document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()});
-document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(k==='f12'||(e.ctrlKey&&e.shiftKey&&/^[ijc]$/.test(k))||(e.ctrlKey&&(k==='u'||k==='s'))){e.preventDefault()}});})();</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product Status – Strive Cheats</title>
-<meta name="description" content="Live status of every Strive Cheats product, updated as it changes.">
-<meta name="theme-color" content="#4aa3c2">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Strive Cheats">
-<meta property="og:title" content="Product Status | Strive Cheats">
-<meta property="og:description" content="Live status of every Strive Cheats product, updated as it changes.">
-<meta property="og:url" content="https://strivecheats.store/status">
-<meta property="og:image" content="https://strivecheats.store/img/strive-og.gif">
-<meta property="og:image:type" content="image/gif">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="142">
-<meta property="og:image:alt" content="Strive Cheats">
-<meta name="twitter:image" content="https://strivecheats.store/img/strive-og.gif">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Product Status | Strive Cheats">
-<meta name="twitter:description" content="Live status of every Strive Cheats product, updated as it changes.">
-<link rel="canonical" href="https://strivecheats.store/status">
-<link rel="icon" type="image/png" href="/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1794118353">
-<link rel="stylesheet" href="/assets/pages.css?v=1794118353">
-<link rel="stylesheet" href="/assets/strive.css?v=1794118353">
-<link rel="stylesheet" href="/assets/v3.css?v=1794261295"><link rel="stylesheet" href="/assets/status-v4.css?v=1794173829"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/xmas.css">
-</head>
-<body>
-<main class="sv">
-  <div class="sv-top">
-    <section class="sv-hero idle" id="hero" aria-live="polite">
-      <span class="sv-eyebrow"><i></i><span id="eb">Checking</span></span>
-      <h1 id="hT">Checking status...</h1>
-      <p id="hS">One moment while we ask every product.</p>
-      <small class="sv-time" id="hTime"></small>
-    </section>
-    <div class="sv-counts" id="counts"></div>
-  </div>
-  <div id="groups"></div>
-  <div class="sv-note"><span>Statuses are set by our team as game patches land. Something look wrong? Open a ticket in our Discord and we will check it right away.</span><a id="rep" href="#" target="_blank" rel="noopener">Report an issue</a></div>
-</main>
-<script src="/assets/site.js?v=1794952864846"></script>
-<script>
-const catName = p => p.game === "Spoofer" ? "HWID Spoofers" : p.game;
-const LABEL = { undetected: ["Operational", "ok"], updating: ["Updating", "warn"], maintenance: ["Maintenance", "warn"], detected: ["Detected", "bad"], down: ["Down", "bad"], development: ["In Development", "warn"], unknown: ["Unavailable", "idle"] };
-const ago = updatedAgo;
-const SHOWN = UPDATED_AT, ING = {"roblox-external": "In development"};
-const DEFAULT_STATUS = {"fortnite-ai": "undetected"};
-document.getElementById("rep").href = CONFIG.tickets || CONFIG.discord;
-function show(live) {
-  const have = live && Object.keys(live).length > 0;
-  const groups = {}, count = { ok: 0, warn: 0, bad: 0, soon: 0 }, attention = [];
-  CONFIG.products.filter(p => !p.account).forEach(p => (groups["All products"] = groups["All products"] || []).push(p));
-  document.getElementById("groups").innerHTML = Object.entries(groups).map(([g, list]) => `
-    <section class="sv-sec"><div class="sv-h"><h3>${esc(g)}</h3><span>${list.length} product${list.length === 1 ? "" : "s"}</span></div>
-    <div class="sv-grid">${list.map(p => {
-      const rec = live && live[p.slug];
-      let name, k, up, from = "";
-      if (p.soon) { name = "Coming soon"; k = "soon"; up = "Not released yet"; count.soon++; }
-      else {
-        const key = p.dev ? "development" : p.down ? "down" : (have && rec ? rec.status : have && DEFAULT_STATUS[p.slug] ? DEFAULT_STATUS[p.slug] : "unknown");
-        [name, k] = LABEL[key] || LABEL.unknown; if (k === "ok" || k === "warn" || k === "bad") count[k]++;
-        if (k === "warn" || k === "bad") attention.push(p.name + " is " + name.toLowerCase());
-        up = ING[p.slug] || (UPDATED_TEXT[p.slug] ? "Updated " + UPDATED_TEXT[p.slug] : ago(rec && rec.updated));
-        const ps = (p.plans || []).map(x => x.p).filter(Number.isFinite); from = ps.length ? money(Math.min(...ps)) : "";
-      }
-      return `<a class="sc ${k}" href="${p.soon ? "#" : "/" + p.slug}">
-        <span class="sc-i">${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : ""}</span>
-        <span class="sc-b"><b>${esc(p.name)}</b><small>${esc(p.game === "Spoofer" ? "HWID Spoofer" : p.game)} · ${esc(up)}</small><span class="sc-pill"><i></i>${name}</span></span>
-        <span class="sc-r">${from ? "<small>From</small><b>" + from + "</b>" : ""}</span>
-      </a>`;
-    }).join("")}</div></section>`).join("");
-  const devN = CONFIG.products.filter(p => p.dev).length, bad = count.bad, warn = Math.max(0, count.warn - devN), ok = count.ok, k = !have ? "idle" : bad ? "bad" : warn ? "warn" : "ok";
-  document.getElementById("hero").className = "sv-hero " + k;
-  document.getElementById("eb").textContent = { ok: "Live", warn: "Heads up", bad: "Incident", idle: "Offline" }[k];
-  document.getElementById("hT").textContent = !have ? "Status unavailable" : bad ? "Some products have problems" : warn ? warn + " product" + (warn > 1 ? "s" : "") + " updating" : "All products updated";
-  document.getElementById("hS").textContent = !have ? "We could not reach the status service. Try again in a minute." : warn || bad ? attention.join(" • ") : "Every product is up to date" + (devN ? " · " + CONFIG.products.filter(p => p.dev).map(p => p.name).join(", ") + " is in development" : "") + ".";
-  document.getElementById("hTime").textContent = "Checked " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · refreshes every minute";
-  document.getElementById("counts").innerHTML = [["ok", "Operational", ok], ["warn", "Updating", warn], ["bad", "Down", bad], devN && !count.soon ? ["soon", "In development", devN] : ["soon", "Coming soon", count.soon]].map(([c, n, v]) => '<div class="' + c + '"><b>' + v + '</b><small>' + n + '</small></div>').join("");
-}
-async function load() { show(await Api.status()); }
-load(); setInterval(() => { if (!document.hidden) load(); }, 60000);
-</script>
-<script src="/assets/xmas.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strive is now Hanzo Cheats</title>
+<link rel="canonical" href="https://hanzocheats.org/status">
+<meta property="og:title" content="Strive is now Hanzo Cheats">
+<meta property="og:description" content="Strive has rebranded to Hanzo. Find us at hanzocheats.org.">
+<meta property="og:image" content="https://hanzocheats.org/assets/img/og.jpg">
+<meta name="theme-color" content="#a000ff">
+<meta http-equiv="refresh" content="0; url=https://hanzocheats.org/status">
+<script>location.replace("https://hanzocheats.org/status");</script>
+</head><body style="background:#0a0a0c;color:#fff;font-family:sans-serif;text-align:center;padding:60px 16px">
+<p>Strive has rebranded to Hanzo.</p><p><a style="color:#c45cff" href="https://hanzocheats.org/status">Continue to hanzocheats.org</a></p>
+</body></html>
